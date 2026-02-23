@@ -1,0 +1,154 @@
+/* ============================================================
+   MOBILE.CSS — Responsive layout adjustments
+   RULES:
+   - No width/height/padding in transitions
+   - Cards keep min-height even on mobile
+   - Overflow protected at all breakpoints
+============================================================ */
+
+/* ── TABLET / SMALL DESKTOP ────────────────────────────── */
+@media (max-width: 992px) {
+    :root {
+        --sidebar-width: 100%;
+    }
+
+    #sidebar {
+        left: -100%;
+        width: 280px;
+        /* Only slide position, never resize the element */
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #sidebar.show {
+        left: 0;
+    }
+
+    #content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    #content.expanded {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .top-navbar {
+        padding: 10px 15px;
+        justify-content: space-between !important;
+    }
+
+    .btn-toggle {
+        display: flex !important;
+    }
+
+    /* Overlay backdrop */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+
+    /* Stable row gutters on mobile */
+    .row>* {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* Stat card: don't collapse on mobile */
+    .stat-card {
+        margin-bottom: 0;
+        /* gap handles spacing in grid */
+        min-height: var(--stat-card-min-height, 120px);
+    }
+
+    /* Stat card item: reduce height slightly on tablet */
+    .stat-card-item {
+        height: 130px !important;
+    }
+
+    .table-responsive {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .sidebar-brand {
+        justify-content: space-between;
+    }
+
+    .btn-close-sidebar {
+        display: block !important;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+    }
+}
+
+/* ── DESKTOP ONLY ────────────────────────────────────────── */
+@media (min-width: 992px) {
+    .btn-close-sidebar {
+        display: none !important;
+    }
+}
+
+/* ── MOBILE ──────────────────────────────────────────────── */
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.4rem;
+        line-height: 1.2;
+    }
+
+    /* Card body padding reduced but height still fixed */
+    .card-body {
+        padding: 14px;
+    }
+
+    /* Stat card item: slightly shorter on small phones */
+    .stat-card-item {
+        height: 115px !important;
+    }
+
+    .stat-number {
+        font-size: 1.75rem !important;
+    }
+
+    /* Buttons: do NOT force width:100% — that causes layout shift.
+       Let individual pages handle button sizing as needed. */
+
+    /* Quick action buttons: smaller on phone */
+    .quick-action-btn {
+        height: 88px !important;
+    }
+
+    .quick-action-btn .qa-icon {
+        font-size: 1.6rem;
+    }
+
+    .quick-action-btn .qa-label {
+        font-size: 0.78rem;
+    }
+
+    /* Bottom grid: stack on mobile */
+    .bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Quick actions: 2 cols on phone */
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}

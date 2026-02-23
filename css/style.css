@@ -1,0 +1,549 @@
+:root {
+    --primary: #4361ee;
+    --primary-light: #4895ef;
+    --secondary: #3f37c9;
+    --success: #4cc9f0;
+    --danger: #f72585;
+    --warning: #ff9f1c;
+    --info: #4895ef;
+    --dark: #212529;
+    --light: #f8f9fa;
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 80px;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+    /* === STABLE TRANSITIONS: Only visual props, never layout props === */
+    --transition-speed: 0.3s;
+    --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-color: color var(--transition-speed) var(--transition-timing),
+        background-color var(--transition-speed) var(--transition-timing),
+        border-color var(--transition-speed) var(--transition-timing),
+        box-shadow var(--transition-speed) var(--transition-timing),
+        opacity var(--transition-speed) var(--transition-timing);
+    --transition-transform: transform var(--transition-speed) var(--transition-timing);
+
+    /* Theme Variables */
+    --bg-body: #f0f2f5;
+    --bg-card: #ffffff;
+    --text-main: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --topbar-bg: #ffffff;
+    --sidebar-bg: #252b61;
+    --table-row-bg: #ffffff;
+
+    /* === STABLE STAT CARD DIMENSIONS === */
+    --stat-card-min-height: 130px;
+}
+
+[data-theme="dark"] {
+    --bg-body: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --topbar-bg: #1e293b;
+    --sidebar-bg: #020617;
+    --table-row-bg: #1e293b;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --light: #334155;
+    --dark: #f8fafc;
+}
+
+/* Bootstrap Overrides for Dark Mode */
+[data-theme="dark"] .bg-light {
+    background-color: var(--light) !important;
+}
+
+[data-theme="dark"] .bg-white {
+    background-color: var(--bg-card) !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: var(--text-main) !important;
+}
+
+[data-theme="dark"] .text-muted {
+    color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .table {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: var(--bg-body);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: var(--bg-body);
+}
+
+/* === GLOBAL RESET with stable box-sizing === */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    /* Prevent layout shift when scrollbar appears */
+    scrollbar-gutter: stable;
+    /* Lock font rendering to prevent text-induced layout shifts */
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* === STABLE LAYOUT WRAPPER === */
+.layout-wrapper {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    min-height: 100vh;
+    /* Only animate visual properties, NOT layout properties on the wrapper */
+    transition: grid-template-columns var(--transition-speed) var(--transition-timing);
+}
+
+.layout-wrapper.collapsed {
+    grid-template-columns: var(--sidebar-collapsed-width) 1fr;
+}
+
+/* === SIDEBAR: Fixed position prevents layout reflow === */
+#sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: var(--sidebar-bg);
+    color: white;
+    transition: width var(--transition-speed) var(--transition-timing);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+    /* Prevent any content inside from causing width growth */
+    contain: layout style;
+}
+
+.sidebar-brand {
+    padding: 30px 25px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+    min-height: 90px;
+    /* Reserve space to prevent brand from collapsing */
+}
+
+.sidebar-brand i {
+    font-size: 1.6rem;
+    color: var(--success);
+    flex-shrink: 0;
+}
+
+.nav-item {
+    padding: 0 15px;
+    margin-top: 5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none;
+    border-radius: 12px;
+    /* Only visual transitions, no layout transitions */
+    transition: var(--transition-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.nav-link i {
+    font-size: 1.25rem;
+    min-width: 25px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white !important;
+}
+
+.nav-link.active {
+    background: var(--primary) !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* === MAIN CONTENT AREA: margin-only shift for sidebar === */
+#content {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    /* Only transition margin and width for sidebar collapse, avoid others */
+    transition: margin-left var(--transition-speed) var(--transition-timing),
+        width var(--transition-speed) var(--transition-timing);
+    min-height: 100vh;
+    padding: clamp(15px, 3vw, 30px);
+    display: flex;
+    flex-direction: column;
+}
+
+#sidebar.collapsed+#content {
+    margin-left: var(--sidebar-collapsed-width);
+    width: calc(100% - var(--sidebar-collapsed-width));
+}
+
+/* === TOP NAVBAR === */
+.top-navbar {
+    background: var(--topbar-bg);
+    padding: 15px 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    box-shadow: var(--card-shadow);
+    /* Fixed height prevents reflow when content changes */
+    min-height: 64px;
+    flex-shrink: 0;
+}
+
+.btn-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--primary);
+    cursor: pointer;
+    /* Visual-only transition */
+    transition: var(--transition-transform);
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.btn-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   STABLE CARD SYSTEM
+   Rules:
+   - Fixed min-height prevents collapse on empty content
+   - box-sizing: border-box on all elements (set globally)
+   - No layout-affecting transitions (width, height, margin, padding)
+   - overflow: hidden prevents content from stretching cards
+   - contain: layout style improves paint isolation
+============================================================ */
+.card {
+    background: var(--bg-card);
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    /* ONLY visual transitions — no width/height/margin/padding */
+    transition: var(--transition-color), var(--transition-transform);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* Stabilize internal rendering */
+    contain: layout style;
+    /* Prevent card from collapsing to zero */
+    min-height: 80px;
+    /* Prevent overflow from stretching card */
+    isolation: isolate;
+}
+
+.card:hover {
+    /* translateY is fine — does NOT affect layout flow */
+    transform: translateY(-5px);
+}
+
+/* === STAT CARD: Fixed minimum height to prevent number-load shift === */
+.stat-card {
+    padding: 25px;
+    position: relative;
+    /* Reserve enough vertical space for content: label + number + icon */
+    min-height: var(--stat-card-min-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* Prevent icon from pushing other content */
+    overflow: hidden;
+}
+
+/* Stat card label — fixed line height prevents font-induced shift */
+.stat-card .text-xs {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    min-height: 1.4em;
+    /* Reserve space even before text loads */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Stat card number — fixed line height, tabular nums prevent shift on update */
+.stat-card .h3 {
+    font-size: 2rem;
+    font-weight: 800 !important;
+    line-height: 1.2;
+    min-height: 2.4rem;
+    /* Reserve height even if value is 0 */
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Stability: don't animate this number */
+    transition: none;
+}
+
+/* Stat icon: absolutely positioned so it has zero effect on layout */
+.stat-icon {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    font-size: 3rem;
+    opacity: 0.1;
+    color: var(--primary);
+    /* Prevent icon from participating in layout */
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+}
+
+/* === STATS GRID: CSS Grid for uniform card sizing === */
+.stats-grid-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+    /* Grid maintains consistent sizing regardless of content */
+    align-items: stretch;
+}
+
+/* === TABLE: Stable, no layout-shifting transitions === */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    /* Lock table layout to prevent column width jumps */
+    table-layout: fixed;
+    width: 100%;
+}
+
+.table thead th {
+    border: none;
+    background: none;
+    color: #8b949e;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    /* Stable header height */
+    height: 48px;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table tbody tr {
+    background: var(--table-row-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+    /* Visual-only transition */
+    transition: box-shadow var(--transition-speed) var(--transition-timing),
+        var(--transition-transform);
+}
+
+.table tbody tr:hover {
+    /* scale does NOT affect layout siblings (it's a composited layer op) */
+    transform: scale(1.01);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.table td {
+    padding: 16px 20px;
+    border: none;
+    vertical-align: middle;
+    /* Prevent long content from breaking card */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 0;
+    /* Works with table-layout: fixed */
+}
+
+.table td:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.table td:last-child {
+    border-radius: 0 12px 12px 0;
+    white-space: nowrap;
+}
+
+/* === EMPLOYEE TABLE COLUMN WIDTHS === */
+.emp-table th:nth-child(1),
+.emp-table td:nth-child(1) {
+    width: 35%;
+}
+
+.emp-table th:nth-child(2),
+.emp-table td:nth-child(2) {
+    width: 15%;
+}
+
+.emp-table th:nth-child(3),
+.emp-table td:nth-child(3) {
+    width: 15%;
+}
+
+.emp-table th:nth-child(4),
+.emp-table td:nth-child(4) {
+    width: 15%;
+}
+
+.emp-table th:nth-child(5),
+.emp-table td:nth-child(5) {
+    width: 20%;
+}
+
+.btn-action-group {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.btn-edit-inline {
+    background: var(--primary-light);
+    color: white !important;
+    border: none;
+    transition: var(--transition-transform);
+}
+
+.btn-archive-inline {
+    background: var(--danger);
+    color: white !important;
+    border: none;
+    transition: var(--transition-transform);
+}
+
+.btn-edit-inline:hover,
+.btn-archive-inline:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* === BUTTONS: Visual-only hover === */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    transition: var(--transition-transform), box-shadow var(--transition-speed) var(--transition-timing);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+}
+
+/* === BADGES: Fixed height prevents content-driven height changes === */
+.badge {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Fixed height prevents badge resizing on text change */
+    height: 28px;
+    vertical-align: middle;
+}
+
+/* === UTILITY: Text overflow protection === */
+.text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* === UTILITY: Prevent images/icons from causing reflow === */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* === Ensure employee avatar / profile photos are stable === */
+.emp-avatar,
+.profile-img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    object-fit: cover;
+    background-color: var(--bg-body);
+    /* Never transition size */
+    transition: none;
+}

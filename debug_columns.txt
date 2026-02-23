@@ -1,0 +1,10 @@
+EmployeeID
+EmployeeCode
+FirstName
+LastName
+Department
+Position
+IsActive
+CurrentStatus
+photo_path
+Remarks
